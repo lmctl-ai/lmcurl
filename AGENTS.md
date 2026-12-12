@@ -2,6 +2,15 @@
 
 lmcurl: libcurl-backed HTTP downloader host for lmscript/lmcode (C++/CMake), used together with lmhtml, lmplot and lmdraw in the example stories.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/lmcurl
+depends_on: lmctl-ai/lmcode-cpp, lmctl-ai/lmhtml   # lmcode-cpp: sdk.lock pin; lmhtml: test.sh:45 optional host for the web examples
+tests: lmctl-ai/lmldap   # ci.yml ldap-integration job
+dependents: lmctl-ai/lmwebtest
+```
+
 ## Start here
 
 - Read `durable-memory/index.md` first (purpose, decisions, build/test, gotchas, open items).
