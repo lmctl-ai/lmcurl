@@ -26,12 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {os: ubuntu-22.04, name: linux-x64}
-          - {os: ubuntu-22.04-arm, name: linux-arm64}
-          - {os: macos-15, name: macos-arm64}
-          - {os: macos-15-intel, name: macos-x64}
-          - {os: windows-2022, name: windows-x64}
+        # macos-15-intel is scarce and slow: only tag releases and manual dispatch run it
+        include: ${{ fromJSON((github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) && '[{"os":"ubuntu-22.04","name":"linux-x64"},{"os":"ubuntu-22.04-arm","name":"linux-arm64"},{"os":"macos-15","name":"macos-arm64"},{"os":"macos-15-intel","name":"macos-x64"},{"os":"windows-2022","name":"windows-x64"}]' || '[{"os":"ubuntu-22.04","name":"linux-x64"},{"os":"ubuntu-22.04-arm","name":"linux-arm64"},{"os":"macos-15","name":"macos-arm64"},{"os":"windows-2022","name":"windows-x64"}]') }}
     runs-on: ${{ matrix.os }}
     name: ${{ matrix.name }}
     env:
